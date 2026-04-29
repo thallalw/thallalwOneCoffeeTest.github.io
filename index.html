@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OneCoffee | Premium & Nyentrik</title>
+<!-- Font modern & elegan -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* --- RESET & VARIABEL WARNA --- */
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --green-dark: #0a2212;
+    --green-base: #1a4d2e;
+    --green-mid: #2d6a4f;
+    --green-accent: #52b788;
+    --green-neon: #a7f3d0;
+    --cream-light: #fdfbf7;
+    --cream-base: #f4f0e6;
+    --text-dark: #111;
+    --white: #ffffff;
+    --transition-smooth: 0.3s ease-out;
+    --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { 
+    font-family: 'DM Sans', sans-serif; 
+    background-color: var(--cream-base); 
+    color: var(--text-dark); 
+    overflow-x: hidden; 
+  }
+
+  /* --- NAVIGASI & LOGO --- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(244, 240, 230, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--green-dark);
+  }
+  .brand-container { display: flex; align-items: center; gap: 15px; }
+  
+  /* Animasi Logo SMKN 1 */
+  .logo-smk {
+    height: 55px; width: auto; object-fit: contain;
+    animation: floatLogo 3s ease-in-out infinite;
+  }
+
+  .logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--green-dark); text-transform: uppercase; letter-spacing: -1px; }
+  .logo span { color: var(--green-accent); font-style: italic; }
+  
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--green-dark); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--green-accent); transition: 0.3s; }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* --- HERO SECTION --- */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--green-dark); color: var(--cream-light);
+    position: relative; padding: 8rem 5% 2rem; text-align: center; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--green-base) 0%, transparent 70%);
+    border-radius: 50%; top: -10%; right: -10%; opacity: 0.8;
+    animation: pulse 6s infinite alternate; z-index: 1; pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; display: flex; flex-direction: column; align-items: center; }
+  
+  /* Logo One Coffee di Hero */
+  .hero-logo-coffee {
+    height: 120px; /* Ukuran sedang */
+    width: auto;
+    margin-bottom: 1.5rem;
+    object-fit: contain;
+    /* Teknik untuk menghapus background putih pada logo (jika logonya bukan PNG transparan murni) */
+    mix-blend-mode: screen; 
+    filter: drop-shadow(0 0 15px rgba(167, 243, 208, 0.4));
+    animation: floatLogo 4s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatLogo {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 800; font-size: 0.9rem;
+    margin-bottom: 1.5rem; background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2); letter-spacing: 1px;
+  }
+  .status-badge.open { color: var(--green-neon); border-color: var(--green-neon); }
+  .status-badge.closed { color: #fca5a5; border-color: #fca5a5; }
+  .status-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .status-dot.open { background: var(--green-neon); box-shadow: 0 0 10px var(--green-neon); animation: blink 1.5s infinite; }
+  .status-dot.closed { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+  
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--green-neon); font-style: italic; }
+  .hero p { font-size: 1.1rem; color: #d1d5db; margin-bottom: 2.5rem; line-height: 1.6; padding: 0 1rem; }
+  .btn-primary { display: inline-block; background: var(--green-neon); color: var(--green-dark); padding: 1rem 2.5rem; text-decoration: none; border-radius: 50px; font-weight: 800; font-size: 1.1rem; border: 2px solid var(--green-neon); transition: 0.3s; box-shadow: 0 4px 15px rgba(167, 243, 208, 0.3); }
+
+  /* --- MENU SECTION (LACI / TABS) --- */
+  .menu-section { padding: 6rem 5%; }
+  .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); color: var(--green-dark); margin-bottom: 1rem; }
+  .section-subtitle { text-align: center; color: var(--green-mid); font-size: 1.1rem; margin-bottom: 3rem; font-weight: 500; }
+
+  .menu-tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.8rem 2.5rem; font-size: 1.1rem; font-weight: 900; font-family: 'DM Sans', sans-serif;
+    border: 3px solid var(--green-dark); border-radius: 50px; background: transparent;
+    color: var(--green-dark); cursor: pointer; transition: 0.3s;
+    text-transform: uppercase; letter-spacing: 1px; outline: none;
+  }
+  .tab-btn.active { background: var(--green-dark); color: var(--green-neon); box-shadow: 6px 6px 0px var(--green-accent); transform: translateY(-3px); border-color: var(--green-dark); }
+
+  .tab-content { display: none; animation: fadeIn 0.4s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto; }
+
+  /* --- KARTU PRODUK --- */
+  .card {
+    background: var(--white); border: 3px solid var(--green-dark); border-radius: 20px;
+    padding: 1.2rem; box-shadow: 8px 8px 0px var(--green-dark);
+    display: flex; flex-direction: column;
+    /* Optimasi mobile agar tidak ada delay hover */
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  @media (min-width: 768px) {
+    .card:hover { transform: translateY(-5px); box-shadow: 12px 12px 0px var(--green-dark); }
+  }
+
+  /* Foto Asli (Atas) */
+  .card-img-wrapper {
+    width: 100%; height: 180px; border-radius: 12px; border: 2px solid var(--green-dark);
+    overflow: hidden; margin-bottom: 1.5rem; position: relative; background: var(--cream-base);
+  }
+  .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Animasi Cup (Tengah) - DIOPTIMASI UNTUK MOBILE */
+  .card-animation-area {
+    height: 160px; display: flex; justify-content: center; align-items: flex-end;
+    margin-bottom: 1.5rem; position: relative; padding-bottom: 15px;
+  }
+  
+  .cup-container { 
+    position: relative; 
+    transform-origin: bottom center; 
+    /* Gunakan will-change untuk performa HP */
+    will-change: transform;
+    transition: transform var(--transition-bounce); 
+    transform: scale(0.85); 
+  }
+
+  /* Desain Cup Realistis */
+  .cup-svg { width: 90px; height: 120px; overflow: visible; }
+  
+  .steam-path { stroke-dasharray: 20; animation: steamRise 2.5s infinite linear; }
+  .steam-path:nth-child(2) { animation-delay: 0.8s; animation-duration: 3s; }
+  .steam-path:nth-child(3) { animation-delay: 1.5s; animation-duration: 2.2s; }
+  @keyframes steamRise { 0% { stroke-dashoffset: 40; opacity: 0; transform: translateY(5px); } 40% { opacity: 0.7; } 100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-20px); } }
+
+  .lid-group { transition: transform 0.4s ease; transform: translate(2px, -12px) rotate(10deg); }
+  @media (min-width: 768px) {
+    .card:hover .lid-group { transform: translate(0px, -18px) rotate(15deg); }
+  }
+
+  /* Switcher Ukuran - DIOPTIMASI UNTUK SENTUHAN (TOUCH) */
+  .size-switcher { display: flex; border: 2px solid var(--green-dark); border-radius: 50px; overflow: hidden; margin-bottom: 1.5rem; background: var(--cream-light); }
+  .btn-size { 
+    flex: 1; padding: 0.8rem; border: none; background: transparent; cursor: pointer; 
+    font-family: 'DM Sans', sans-serif; font-weight: 800; color: var(--green-dark); 
+    font-size: 1rem; transition: background-color 0.2s, color 0.2s; 
+    text-transform: uppercase; letter-spacing: 1px; outline: none;
+    /* Mencegah zoom saat di-tap cepat di iOS */
+    touch-action: manipulation; 
+  }
+  .btn-size.active { background: var(--green-dark); color: var(--green-neon); }
+
+  /* Detail Harga & Tombol */
+  .card-info { text-align: center; margin-top: auto; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.3rem; line-height: 1.2; }
+  .card-price { font-size: 1.8rem; font-weight: 900; color: var(--green-accent); margin-bottom: 1.2rem; transition: color 0.3s; }
+  .btn-order { 
+    width: 100%; padding: 1rem; border: 2px solid var(--green-dark); border-radius: 12px; 
+    background: var(--green-neon); color: var(--green-dark); font-weight: 800; font-size: 1.1rem; 
+    text-transform: uppercase; cursor: pointer; transition: 0.2s; font-family: 'DM Sans', sans-serif; 
+    touch-action: manipulation;
+  }
+  .btn-order:active { transform: scale(0.97); }
+
+  /* --- LOKASI SECTION --- */
+  .location-section {
+    background: var(--green-base); color: var(--white); padding: 5rem 5%; text-align: center;
+  }
+  .loc-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 3.5rem); margin-bottom: 1rem; color: var(--green-neon); }
+  .loc-text { font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem; color: #e5e7eb; max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 1rem; }
+  
+  /* Container Gambar Maps Dalam Bingkai (Anti-Crop) */
+  .map-box-container { max-width: 900px; margin: 2rem auto 0; padding: 0 10px; }
+  .map-image-link {
+    display: block; position: relative; 
+    border: 4px solid var(--green-neon); border-radius: 16px; overflow: hidden; 
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.4); 
+    background: var(--green-dark); -webkit-tap-highlight-color: transparent;
+  }
+  .map-image-link img { width: 100%; height: auto; display: block; object-fit: contain; }
+  
+  .map-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    background: rgba(10, 34, 18, 0.4); opacity: 0; transition: opacity 0.3s ease;
+  }
+  @media (hover: hover) { .map-image-link:hover .map-overlay { opacity: 1; } }
+  .map-overlay span {
+    background: var(--green-neon); color: var(--green-dark); padding: 1rem 2rem;
+    border-radius: 50px; font-weight: 900; font-size: 1.2rem; border: 3px solid var(--green-dark);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* --- FOOTER --- */
+  footer { background: var(--green-dark); color: var(--cream-light); text-align: center; padding: 3rem 5% 2rem; }
+  footer .logo { color: var(--white); margin-bottom: 0.5rem; }
+
+  @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+
+  /* Responsive Mobile Tweak */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .logo { font-size: 1.5rem; }
+    .logo-smk { height: 40px; }
+    .hero { padding-top: 7rem; }
+    .hero-logo-coffee { height: 90px; }
+    .grid-menu { gap: 2rem; }
+    .card { padding: 1rem; }
+    .card-animation-area { height: 140px; }
+    .map-box-container { padding: 0; }
+    .map-overlay { opacity: 1; background: transparent; align-items: flex-end; padding-bottom: 15px; }
+    .map-overlay span { font-size: 0.9rem; padding: 0.8rem 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.5); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand-container">
+    <img src="logosmk1.png" alt="Logo SMKN 1" class="logo-smk" onerror="this.src='https://via.placeholder.com/60?text=SMK'">
+    <div class="logo">One<span>Coffee</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#lokasi">Lokasi</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div id="realTimeStatus" class="status-badge">Memuat status...</div>
+    
+    <!-- Logo One Coffee dengan efek hilangkan background -->
+    <img src="logocoffe.png" alt="Logo One Coffee" class="hero-logo-coffee" onerror="this.style.display='none'">
+    
+    <h1>Satu Cangkir,<br><span>Seribu Rasa.</span></h1>
+    <p>Dibangun sejak tahun 2026. Temukan rasa yang mengekspresikan karaktermu hari ini. Berlokasi strategis di SMKN 1 Kota Bekasi.</p>
+    <a href="#menu" class="btn-primary">Buka Laci Menu</a>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <h2 class="section-title">Pilihan Menu</h2>
+  <p class="section-subtitle">Tentukan energi harimu. Harga dan ukuran menyesuaikan.</p>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'tab-coffee')">Coffee</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-noncoffee')">Non Coffee</button>
+  </div>
+
+  <!-- LACI 1: COFFEE -->
+  <div id="tab-coffee" class="tab-content active">
+    <div class="grid-menu">
+      
+      <!-- Template SVG Cup Realistis untuk dipanggil berulang -->
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <g id="realistic-cup">
+            <!-- Uap Panas -->
+            <g fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round">
+              <path class="steam-path" d="M 40 20 Q 30 5 45 -10"/>
+              <path class="steam-path" d="M 50 20 Q 65 0 50 -15" stroke-width="3"/>
+              <path class="steam-path" d="M 60 20 Q 50 5 65 -10"/>
+            </g>
+            <!-- Tutup Cup Melayang -->
+            <g class="lid-group">
+              <!-- Bayangan dalam tutup -->
+              <ellipse cx="50" cy="28" rx="34" ry="10" fill="#e5e7eb" stroke="#0a2212" stroke-width="2"/>
+              <!-- Bentuk atas tutup -->
+              <path d="M 18 28 C 18 12, 38 12, 42 6 L 58 6 C 62 12, 82 12, 82 28 Z" fill="#ffffff" stroke="#0a2212" stroke-width="2"/>
+              <line x1="45" y1="6" x2="55" y2="6" stroke="#0a2212" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- Cairan Kopi (Warna akan di-override di masing-masing card) -->
+            <ellipse class="coffee-liquid" cx="50" cy="38" rx="28" ry="7" fill="#1c0f08"/> 
+            <!-- Badan Cup -->
+            <path d="M 22 38 L 30 115 C 31 122, 69 122, 70 115 L 78 38 Z" fill="#ffffff" stroke="#0a2212" stroke-width="2.5"/>
+            <!-- Sleeve Cup (Grip) -->
+            <path d="M 24 60 L 28 95 C 29 99, 71 99, 72 95 L 76 60 Z" fill="#1a4d2e" stroke="#0a2212" stroke-width="2"/>
+            <circle cx="50" cy="77" r="8" fill="#a7f3d0"/>
+          </g>
+        </defs>
+      </svg>
+
+      <!-- 1. Robusta -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=80" alt="Robusta"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Robusta</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 2. Latte -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80" alt="Latte"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#c49a6c"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Latte</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 3. Gula Aren -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Gula Aren"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#8b5a2b"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Gula Aren</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 4. Americano -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?w=500&q=80" alt="Americano"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#050200"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Americano</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 5. Spanish Latte -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1570968915860-54d5c3ea1545?w=500&q=80" alt="Spanish Latte"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#d2a679"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Spanish Latte</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 6. Spanish Aren Latte -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1585494156145-1c60a4fae216?w=500&q=80" alt="Spanish Aren Latte"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#b07d4b"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Spanish Aren Latte</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 7. Caffe Mocha -->
+      <div class="card" data-small="8000" data-large="15000">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=500&q=80" alt="Caffe Mocha"></div>
+        <div class="card-animation-area">
+          <div class="cup-container">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#3e2723"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" data-size="small">Small</button><button class="btn-size" data-size="large">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Caffe Mocha</h3><div class="card-price">Rp 8.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LACI 2: NON COFFEE (Hanya Large 15.000) -->
+  <div id="tab-noncoffee" class="tab-content">
+    <div class="grid-menu">
+      
+      <!-- 1. Matcha -->
+      <div class="card fixed-price">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=500&q=80" alt="Matcha"></div>
+        <div class="card-animation-area">
+          <div class="cup-container" style="transform: scale(1.15);">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#7cb342"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" style="cursor: default;">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Matcha</h3><div class="card-price" style="color: #1a4d2e;">Rp 15.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 2. Choco Royal -->
+      <div class="card fixed-price">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=500&q=80" alt="Choco Royal"></div>
+        <div class="card-animation-area">
+          <div class="cup-container" style="transform: scale(1.15);">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#2b1700"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" style="cursor: default;">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Choco Royal</h3><div class="card-price" style="color: #1a4d2e;">Rp 15.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 3. Taro -->
+      <div class="card fixed-price">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1629881858057-234208a541fa?w=500&q=80" alt="Taro"></div>
+        <div class="card-animation-area">
+          <div class="cup-container" style="transform: scale(1.15);">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#8e24aa"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" style="cursor: default;">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Taro</h3><div class="card-price" style="color: #1a4d2e;">Rp 15.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+      <!-- 4. Thai Tea -->
+      <div class="card fixed-price">
+        <div class="card-img-wrapper"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Thai Tea"></div>
+        <div class="card-animation-area">
+          <div class="cup-container" style="transform: scale(1.15);">
+            <svg class="cup-svg" viewBox="0 0 100 130"><use href="#realistic-cup"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#e65100"/></svg>
+          </div>
+        </div>
+        <div class="size-switcher"><button class="btn-size active" style="cursor: default;">Large</button></div>
+        <div class="card-info"><h3 class="card-title">Thai Tea</h3><div class="card-price" style="color: #1a4d2e;">Rp 15.000</div><button class="btn-order">Pesan</button></div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="location-section" id="lokasi">
+  <div>
+    <h2 class="loc-title">Titik Nol Kami</h2>
+    <p class="loc-text">
+      Kunjungi kedai kami yang berlokasi di <b>SMKN 1 Kota Bekasi</b>. 
+      Tempat strategis berkumpul dan menikmati seduhan kopi khas dari OneCoffee.
+    </p>
+  </div>
+  
+  <div class="map-box-container">
+    <a href="https://maps.app.goo.gl/r5yH1z2N2R6jQWjK7" target="_blank" class="map-image-link" title="Buka di Google Maps">
+      <img src="stand.jpeg" alt="Stand OneCoffee SMKN 1 Bekasi" onerror="this.src='https://via.placeholder.com/800x400?text=Gambar+Stand'">
+      <div class="map-overlay">
+        <span>📍 Buka Maps</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">One<span>Coffee</span></div>
+  <p>© 2026 OneCoffee. Lokasi Resmi di SMKN 1 Kota Bekasi, Jawa Barat.</p>
+</footer>
+
+<script>
+  // 1. Status Buka/Tutup Real-Time
+  function checkStoreStatus() {
+    const statusElem = document.getElementById('realTimeStatus');
+    const now = new Date();
+    const hour = now.getHours(); 
+    
+    const openHour = 7;
+    const closeHour = 17; 
+    const isOpen = hour >= openHour && hour < closeHour;
+
+    if(isOpen) {
+      statusElem.className = 'status-badge open';
+      statusElem.innerHTML = '<div class="status-dot open"></div> BUKA (' + openHour + ':00 - ' + closeHour + ':00)';
+    } else {
+      statusElem.className = 'status-badge closed';
+      statusElem.innerHTML = '<div class="status-dot closed"></div> TUTUP (Buka ' + openHour + ':00)';
+    }
+  }
+  checkStoreStatus();
+  setInterval(checkStoreStatus, 60000);
+
+  // 2. Logika Tab Laci
+  function openTab(evt, tabName) {
+    const tabContents = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabContents.length; i++) {
+      tabContents[i].classList.remove("active");
+    }
+    const tabBtns = document.getElementsByClassName("tab-btn");
+    for (let i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].classList.remove("active");
+    }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+  }
+
+  // 3. OPTIMASI LOGIKA SWITCH UKURAN UNTUK MOBILE (Mencegah delay)
+  const formatRp = (nominal) => 'Rp ' + parseInt(nominal).toLocaleString('id-ID');
+
+  document.querySelectorAll('.card:not(.fixed-price)').forEach(card => {
+    const buttons = card.querySelectorAll('.btn-size');
+    const priceElement = card.querySelector('.card-price');
+    const cupAnimation = card.querySelector('.cup-container');
+    
+    const priceSmall = card.getAttribute('data-small');
+    const priceLarge = card.getAttribute('data-large');
+
+    // Gunakan fungsi terpisah agar bisa dipanggil oleh touch maupun click
+    const handleSizeSwitch = (btn, event) => {
+      // Cegah eksekusi ganda jika touch dan click ter-trigger berurutan di mobile
+      if(event.type === 'touchstart') {
+        btn.setAttribute('data-touched', 'true');
+      } else if (event.type === 'click' && btn.getAttribute('data-touched') === 'true') {
+        btn.removeAttribute('data-touched');
+        return;
+      }
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const selectedSize = btn.getAttribute('data-size');
+      
+      // RequestAnimationFrame memaksa browser melakukan render UI secara instan (penting untuk mobile)
+      requestAnimationFrame(() => {
+        if (selectedSize === 'large') {
+          cupAnimation.style.transform = 'scale(1.15)';
+          priceElement.textContent = formatRp(priceLarge);
+          priceElement.style.color = '#1a4d2e'; 
+        } else {
+          cupAnimation.style.transform = 'scale(0.85)';
+          priceElement.textContent = formatRp(priceSmall);
+          priceElement.style.color = 'var(--green-accent)'; 
+        }
+      });
+    };
+
+    buttons.forEach(btn => {
+      // Listen ke touchstart (respons instan di HP) dan click (untuk mouse/laptop)
+      btn.addEventListener('touchstart', (e) => handleSizeSwitch(btn, e), {passive: true});
+      btn.addEventListener('click', (e) => handleSizeSwitch(btn, e));
+    });
+  });
+
+  // 4. Efek Tombol Pesan
+  document.querySelectorAll('.btn-order').forEach(btn => {
+    const handleOrder = (e) => {
+      if(e.type === 'touchstart') btn.setAttribute('data-touched', 'true');
+      else if (e.type === 'click' && btn.getAttribute('data-touched') === 'true') {
+        btn.removeAttribute('data-touched'); return;
+      }
+
+      const originalText = btn.textContent;
+      if (originalText === 'Dimasukkan Keranjang!') return; // Mencegah spam klik
+
+      btn.textContent = 'Menyiapkan...';
+      btn.style.background = '#ffffff';
+      
+      setTimeout(() => {
+        btn.textContent = 'Berhasil Dipesan!';
+        btn.style.background = 'var(--green-accent)';
+        btn.style.color = '#ffffff';
+        
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      }, 500);
+    };
+
+    btn.addEventListener('touchstart', handleOrder, {passive: true});
+    btn.addEventListener('click', handleOrder);
+  });
+</script>
+
+</body>
+</html>
